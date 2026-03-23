@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Demo - BaiTap7</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CI/CD Pipeline Demo</h1>
+            <p class="subtitle">BaiTap7 - CCMTPTPM</p>
+        </header>
+
+        <main>
+            <section class="info-card">
+                <h2>Pipeline Status</h2>
+                <div class="status-badge passed">
+                    <span class="dot"></span>
+                    PASSED
+                </div>
+                <p class="desc">Mỗi lần push code lên branch <code>main</code>, pipeline sẽ tự động chạy và deploy lên GitHub Pages.</p>
+            </section>
+
+            <section class="info-card">
+                <h2>Khái niệm CI/CD</h2>
+                <div class="concept-grid">
+                    <div class="concept-item">
+                        <h3>CI - Continuous Integration</h3>
+                        <p>Tự động build và test code mỗi khi có thay đổi. Giúp phát hiện lỗi sớm.</p>
+                        <ul>
+                            <li>Automatically build on every push</li>
+                            <li>Run automated tests</li>
+                            <li>Code quality checks</li>
+                        </ul>
+                    </div>
+                    <div class="concept-item">
+                        <h3>CD - Continuous Deployment</h3>
+                        <p>Tự động deploy phiên bản mới lên môi trường staging/production sau khi CI pass.</p>
+                        <ul>
+                            <li>Automatic deployment to hosting</li>
+                            <li>Zero-downtime releases</li>
+                            <li>Rollback capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h2>Các bước thực hiện</h2>
+                <ol class="step-list">
+                    <li>
+                        <strong>Commit & Push</strong>
+                        <p>Developer push code lên GitHub repository.</p>
+                    </li>
+                    <li>
+                        <strong>Workflow Triggered</strong>
+                        <p>GitHub Actions tự động kích hoạt workflow dựa trên <code>.github/workflows/deploy.yml</code>.</p>
+                    </li>
+                    <li>
+                        <strong>Run Jobs</strong>
+                        <p>Runner thực thi các jobs: build, test, deploy theo thứ tự steps.</p>
+                    </li>
+                    <li>
+                        <strong>Deploy to Pages</strong>
+                        <p>Nếu tất cả jobs thành công, artifacts được deploy lên GitHub Pages.</p>
+                    </li>
+                    <li>
+                        <strong>Live Site</strong>
+                        <p>Website được cập nhật tự động tại URL: <code>https://[username].github.io/[repository-name]/</code></p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="info-card">
+                <h2>Truy cập CI/CD Pipeline</h2>
+                <div class="access-guide">
+                    <div class="access-item">
+                        <span class="label">Xem Workflow Runs:</span>
+                        <code>Repository → Actions → Workflows</code>
+                    </div>
+                    <div class="access-item">
+                        <span class="label">Xem Jobs:</span>
+                        <code>Repository → Actions → [Workflow Name] → Run</code>
+                    </div>
+                    <div class="access-item">
+                        <span class="label">Xem Workflow File:</span>
+                        <code>Repository → .github/workflows/</code>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h2>GitHub Actions Concepts</h2>
+                <div class="concepts-table">
+                    <div class="concept-row">
+                        <span class="term">.github/workflows/</span>
+                        <span class="definition">Thư mục chứa các workflow files (.yml) cấu hình CI/CD pipeline.</span>
+                    </div>
+                    <div class="concept-row">
+                        <span class="term">Workflow</span>
+                        <span class="definition">Tập hợp các jobs được chạy khi trigger. Mỗi push tạo 1 workflow run mới.</span>
+                    </div>
+                    <div class="concept-row">
+                        <span class="term">Job</span>
+                        <span class="definition">Đơn vị nhỏ nhất trong workflow, chứa các steps thực thi trên runner.</span>
+                    </div>
+                    <div class="concept-row">
+                        <span class="term">Step</span>
+                        <span class="definition">Các hành động nhỏ trong job, có thể là shell commands hoặc actions.</span>
+                    </div>
+                    <div class="concept-row">
+                        <span class="term">Runner</span>
+                        <span class="definition">Server thực thi các jobs. GitHub cung cấp hosted runners miễn phí.</span>
+                    </div>
+                    <div class="concept-row">
+                        <span class="term">Actions</span>
+                        <span class="definition">Các reusable components có thể được sử dụng trong workflows.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-card timestamp-section">
+                <h2>Thông tin Deploy</h2>
+                <div class="timestamp-info">
+                    <p>Last updated: <span id="timestamp">-</span></p>
+                    <p>Commit: <span id="commit-hash">-</span></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>BaiTap7 - Continuous Integration &amp; Continuous Deployment</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

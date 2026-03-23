@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Install dependencies
+      run: |
+        # If you have dependencies, install them here
+        # For this static site, no dependencies needed
+
+    - name: Build
+      run: |
+        # For static site, just copy files or run build commands if needed
+        echo "Building static site..."
+        # Inject commit hash into main.js
+        sed -i "s/GitHub Actions will inject commit hash at build time/${{ github.sha }}/" public/js/main.js
+
+    - name: Test
+      run: |
+        # Add your test commands here
+        echo "Running tests..."
+        # Check if HTML files exist
+        if [ ! -f "public/index.html" ]; then
+          echo "index.html not found!"
+          exit 1
+        fi
+        if [ ! -f "public/styles.css" ]; then
+          echo "styles.css not found!"
+          exit 1
+        fi
+        if [ ! -f "public/js/main.js" ]; then
+          echo "main.js not found!"
+          exit 1
+        fi
+        echo "All required files exist."
+
+    - name: Setup Pages
+      uses: actions/configure-pages@v4
+
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: './public'
+
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
