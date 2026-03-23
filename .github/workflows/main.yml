@@ -1,0 +1,47 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Build
+        run: |
+          echo "Building static site..."
+          # Đảm bảo thư mục public/js tồn tại trước khi dùng sed
+          mkdir -p public/js
+          sed -i "s/GitHub Actions will inject commit hash at build time/${{ github.sha }}/" public/js/main.js
+
+      - name: Test
+        run: |
+          echo "Running tests..."
+          test -f public/index.html || (echo "index.html missing" && exit 1)
+          test -f public/styles.css || (echo "styles.css missing" && exit 1)
+          echo "All required files exist."
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './public'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
