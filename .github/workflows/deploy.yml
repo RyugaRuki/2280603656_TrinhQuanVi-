@@ -1,0 +1,50 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Locate site directory
+        id: locate
+        run: |
+          if [ -d "BaiTap7/public" ]; then
+            echo "site_dir=BaiTap7/public" >> "$GITHUB_OUTPUT"
+          elif [ -d "public" ]; then
+            echo "site_dir=public" >> "$GITHUB_OUTPUT"
+          else
+            echo "No public directory found" >&2
+            exit 1
+          fi
+
+      - name: Test required files
+        run: |
+          SITE_DIR="${{ steps.locate.outputs.site_dir }}"
+          test -f "$SITE_DIR/index.html" || (echo "index.html missing" && exit 1)
+          test -f "$SITE_DIR/styles.css" || (echo "styles.css missing" && exit 1)
+          test -f "$SITE_DIR/js/main.js" || (echo "main.js missing" && exit 1)
+          echo "All required files exist in $SITE_DIR."
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "${{ steps.locate.outputs.site_dir }}"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
